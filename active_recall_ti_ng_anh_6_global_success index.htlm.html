@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Active Recall - Tiếng Anh 6 Global Success (Units 1 - 6)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Quicksand & Inter for friendly 6th-grade vibe -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Quicksand', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom 3D Flip Card Styles */
+        .perspective {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        /* Smooth animations */
+        @keyframes pop {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: pop 0.25s ease-out forwards;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.3s ease-in-out;
+        }
+        /* Hide scrollbar nicely */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-sky-50 via-indigo-50 to-purple-50 min-h-screen text-slate-800 font-sans selection:bg-indigo-200">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-indigo-100 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <button onclick="goHome()" class="flex items-center gap-2.5 text-left group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-sky-400 text-white flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                    <i class="fa-solid fa-brain text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-base sm:text-lg leading-tight text-indigo-900">Active Recall</h1>
+                    <p class="text-[11px] sm:text-xs text-slate-500 font-medium">Tiếng Anh 6 Global Success</p>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- XP Badge -->
+                <div class="flex items-center gap-1.5 bg-amber-100 text-amber-800 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-inner">
+                    <i class="fa-solid fa-star text-amber-500"></i>
+                    <span id="xpDisplay">0</span> XP
+                </div>
+                <!-- Streak Badge -->
+                <div class="flex items-center gap-1.5 bg-orange-100 text-orange-700 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-inner">
+                    <i class="fa-solid fa-fire text-orange-500"></i>
+                    <span id="streakDisplay">0</span>
+                </div>
+                <!-- Accent Selector -->
+                <button onclick="toggleAccent()" id="accentBtn" title="Đổi giọng đọc Anh-Mỹ / Anh-Anh" class="hidden sm:flex items-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-1.5 rounded-full text-xs font-semibold transition">
+                    <i class="fa-solid fa-volume-high text-indigo-500"></i>
+                    <span id="accentLabel">US</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-5xl mx-auto px-4 py-6 pb-20">
+
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="dashboardView" class="animate-pop space-y-6">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-indigo-600 via-sky-500 to-teal-400 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-block bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-semibold mb-3">
+                        <i class="fa-solid fa-graduation-cap mr-1"></i> Ôn tập cuối kì I • Units 1 - 6
+                    </span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl mb-2">
+                        Active Recall - Tiếng Anh 6 Global Success
+                    </h2>
+                    <p class="text-sky-50 text-sm sm:text-base mb-5">
+                        Chào mừng bạn! Hãy chọn một Unit và chế độ chơi để luyện ghi nhớ chủ động toàn bộ từ vựng. Chúc bạn ôn tập vui vẻ và đạt điểm cao nhé!
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="openReviewList()" class="bg-white text-indigo-700 hover:bg-indigo-50 px-4 py-2.5 rounded-xl font-bold text-sm shadow-md transition flex items-center gap-2">
+                            <i class="fa-solid fa-bookmark text-rose-500"></i>
+                            Từ cần ôn lại (<span id="weakCountBadge">0</span>)
+                        </button>
+                        <button onclick="toggleAccent()" class="sm:hidden bg-white/20 hover:bg-white/30 text-white px-4 py-2.5 rounded-xl font-semibold text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-volume-high"></i> Giọng: <span id="accentLabelMobile">US</span>
+                        </button>
+                    </div>
+                </div>
+                <i class="fa-solid fa-book-open-reader text-white/10 text-9xl absolute -right-4 -bottom-4 pointer-events-none"></i>
+            </div>
+
+            <!-- Step 1: Select Unit -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-display font-bold text-lg text-slate-800 flex items-center gap-2">
+                        <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-sm">1</span>
+                        Chọn bài học (Unit)
+                    </h3>
+                    <button onclick="resetProgressModal()" class="text-xs text-slate-400 hover:text-rose-500 font-medium transition">
+                        <i class="fa-solid fa-rotate-left mr-1"></i>Đặt lại tiến độ
+                    </button>
+                </div>
+                <div id="unitGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Rendered dynamically by JS -->
+                </div>
+            </div>
+
+            <!-- Step 2: Select Game Mode -->
+            <div class="pt-2">
+                <h3 class="font-display font-bold text-lg text-slate-800 flex items-center gap-2 mb-3">
+                    <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center text-sm">2</span>
+                    Chọn chế độ luyện tập <span id="selectedUnitLabel" class="text-indigo-600 text-sm font-semibold ml-1"></span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Mode A: Flashcards -->
+                    <button onclick="startGame('flashcard')" class="bg-white hover:bg-indigo-50/50 border-2 border-indigo-100 hover:border-indigo-400 rounded-2xl p-5 text-left shadow-sm hover:shadow-md transition group">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-slate-800 mb-1">Flashcards</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Lật thẻ chủ động, nghe phát âm, tự đánh giá mức độ nhớ để lặp lại thông minh.</p>
+                    </button>
+
+                    <!-- Mode B: Typing Challenge -->
+                    <button onclick="startGame('typing')" class="bg-white hover:bg-emerald-50/50 border-2 border-emerald-100 hover:border-emerald-400 rounded-2xl p-5 text-left shadow-sm hover:shadow-md transition group">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-keyboard"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-slate-800 mb-1">Gõ từ Active Recall</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Nhìn nghĩa tiếng Việt & câu ví dụ đục lỗ, tự gõ chính xác từ tiếng Anh có gợi ý.</p>
+                    </button>
+
+                    <!-- Mode C: Speed Quiz -->
+                    <button onclick="startGame('quiz')" class="bg-white hover:bg-amber-50/50 border-2 border-amber-100 hover:border-amber-400 rounded-2xl p-5 text-left shadow-sm hover:shadow-md transition group">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-lg text-slate-800 mb-1">Trắc nghiệm tốc độ</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">Chọn nhanh 1 trong 4 đáp án đúng trong thời gian đếm ngược để săn chuỗi Streak!</p>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: FLASHCARDS MODE -->
+        <section id="flashcardView" class="hidden animate-pop max-w-2xl mx-auto">
+            <div class="flex items-center justify-between mb-4">
+                <button onclick="goHome()" class="text-slate-600 hover:text-indigo-600 font-semibold text-sm flex items-center gap-2 bg-white px-3 py-2 rounded-xl shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Trang chủ
+                </button>
+                <div class="text-sm font-bold text-indigo-700 bg-indigo-100 px-3 py-1.5 rounded-full">
+                    Thẻ <span id="fcCurrent">1</span> / <span id="fcTotal">10</span>
+                </div>
+            </div>
+
+            <!-- Progress bar -->
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-6">
+                <div id="fcProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-sky-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- 3D Flip Card -->
+            <div class="perspective w-full h-[340px] sm:h-[360px] mb-6 cursor-pointer" onclick="flipCard()">
+                <div id="flashcardInner" class="flip-card-inner shadow-xl rounded-3xl">
+                    <!-- Front -->
+                    <div class="flip-card-front bg-white border-2 border-indigo-100 p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+                        <span id="fcUnitBadge" class="text-[11px] font-bold uppercase tracking-wider text-indigo-500 bg-indigo-50 px-3 py-1 rounded-full mb-4">Unit 1</span>
+                        <h2 id="fcWord" class="font-display font-bold text-3xl sm:text-4xl text-slate-800 mb-2">word</h2>
+                        <div class="flex items-center gap-2 text-slate-500 mb-4">
+                            <span id="fcPos" class="text-xs font-semibold bg-slate-100 px-2.5 py-0.5 rounded-md">n.</span>
+                            <span id="fcIpa" class="text-sm font-mono">/wɜːd/</span>
+                        </div>
+                        <button onclick="event.stopPropagation(); speakCurrentFC()" class="bg-sky-100 hover:bg-sky-200 text-sky-700 px-4 py-2 rounded-full font-semibold text-sm flex items-center gap-2 transition shadow-sm">
+                            <i class="fa-solid fa-volume-high"></i> Nghe phát âm
+                        </button>
+                        <p class="text-xs text-slate-400 mt-8 flex items-center gap-1">
+                            <i class="fa-solid fa-hand-pointer"></i> Chạm vào thẻ để xem nghĩa tiếng Việt
+                        </p>
+                    </div>
+
+                    <!-- Back -->
+                    <div class="flip-card-back bg-gradient-to-br from-indigo-600 to-sky-600 text-white p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+                        <span class="text-xs uppercase tracking-wider text-sky-200 font-semibold mb-2">Nghĩa tiếng Việt</span>
+                        <h3 id="fcMeaning" class="font-display font-bold text-2xl sm:text-3xl mb-5">hoạt động</h3>
+                        <div id="fcExampleBox" class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 w-full max-w-md mb-4">
+                            <p id="fcExample" class="text-sm sm:text-base italic text-white mb-2">"Example sentence here."</p>
+                            <button onclick="event.stopPropagation(); speakExampleFC()" class="text-xs bg-white/20 hover:bg-white/30 px-3 py-1 rounded-full font-semibold transition">
+                                <i class="fa-solid fa-volume-high mr-1"></i> Nghe câu ví dụ
+                            </button>
+                        </div>
+                        <p class="text-xs text-sky-100 mt-2">Đánh giá mức độ ghi nhớ của bạn bên dưới nhé!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div id="fcFlipPrompt" class="text-center">
+                <button onclick="flipCard()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-3.5 rounded-2xl shadow-lg transition">
+                    <i class="fa-solid fa-rotate mr-2"></i> Lật thẻ xem nghĩa
+                </button>
+            </div>
+
+            <div id="fcRateButtons" class="hidden grid grid-cols-3 gap-3">
+                <button onclick="rateCard('hard')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 border border-rose-200 py-3.5 px-2 rounded-2xl font-bold text-sm transition flex flex-col items-center gap-1 shadow-sm">
+                    <i class="fa-solid fa-circle-xmark text-lg"></i>
+                    <span>Chưa nhớ</span>
+                    <span class="text-[10px] font-medium opacity-80">Lặp lại sớm</span>
+                </button>
+                <button onclick="rateCard('medium')" class="bg-amber-100 hover:bg-amber-200 text-amber-800 border border-amber-200 py-3.5 px-2 rounded-2xl font-bold text-sm transition flex flex-col items-center gap-1 shadow-sm">
+                    <i class="fa-solid fa-circle-minus text-lg"></i>
+                    <span>Hơi nhớ</span>
+                    <span class="text-[10px] font-medium opacity-80">Ôn lại sau</span>
+                </button>
+                <button onclick="rateCard('easy')" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-700 border border-emerald-200 py-3.5 px-2 rounded-2xl font-bold text-sm transition flex flex-col items-center gap-1 shadow-sm">
+                    <i class="fa-solid fa-circle-check text-lg"></i>
+                    <span>Đã thuộc</span>
+                    <span class="text-[10px] font-medium opacity-80">+10 XP</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- VIEW 3: TYPING CHALLENGE -->
+        <section id="typingView" class="hidden animate-pop max-w-2xl mx-auto">
+            <div class="flex items-center justify-between mb-4">
+                <button onclick="goHome()" class="text-slate-600 hover:text-indigo-600 font-semibold text-sm flex items-center gap-2 bg-white px-3 py-2 rounded-xl shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Trang chủ
+                </button>
+                <div class="text-sm font-bold text-emerald-700 bg-emerald-100 px-3 py-1.5 rounded-full">
+                    Câu <span id="tpCurrent">1</span> / <span id="tpTotal">10</span>
+                </div>
+            </div>
+
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-6">
+                <div id="tpProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-emerald-100">
+                <div class="flex items-center justify-between mb-4">
+                    <span id="tpUnitBadge" class="text-[11px] font-bold uppercase text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">Unit 1</span>
+                    <span id="tpPos" class="text-xs font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-lg">n.</span>
+                </div>
+
+                <p class="text-xs text-slate-400 uppercase font-semibold mb-1">Gõ từ tiếng Anh có nghĩa là:</p>
+                <h2 id="tpMeaning" class="font-display font-bold text-2xl sm:text-3xl text-slate-800 mb-4">nghĩa tiếng Việt</h2>
+
+                <!-- Cloaked example sentence -->
+                <div id="tpExampleBox" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-5">
+                    <p class="text-xs font-semibold text-slate-400 mb-1"><i class="fa-solid fa-lightbulb text-amber-400 mr-1"></i> Gợi ý trong câu:</p>
+                    <p id="tpClozeExample" class="text-sm sm:text-base text-slate-700 font-medium"></p>
+                </div>
+
+                <!-- Hint area -->
+                <div id="tpHintArea" class="hidden mb-4 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl px-4 py-2 text-sm font-mono font-bold">
+                    Gợi ý: <span id="tpHintText"></span>
+                </div>
+
+                <form onsubmit="event.preventDefault(); checkTypingAnswer();" class="space-y-4">
+                    <input type="text" id="tpInput" autocomplete="off" autocapitalize="off" spellcheck="false"
+                        placeholder="Nhập từ tiếng Anh tại đây..."
+                        class="w-full px-5 py-4 text-lg font-bold text-center rounded-2xl border-2 border-slate-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none transition">
+
+                    <div class="flex flex-wrap gap-3">
+                        <button type="button" onclick="showTypingHint()" id="tpHintBtn" class="bg-amber-100 hover:bg-amber-200 text-amber-800 font-bold px-5 py-3 rounded-xl text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Gợi ý
+                        </button>
+                        <button type="submit" id="tpSubmitBtn" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3 rounded-xl text-sm shadow-md transition">
+                            Kiểm tra đáp án <i class="fa-solid fa-paper-plane ml-1"></i>
+                        </button>
+                        <button type="button" id="tpNextBtn" onclick="nextTypingQuestion()" class="hidden flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl text-sm shadow-md transition">
+                            Câu tiếp theo <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Feedback Panel -->
+                <div id="tpFeedback" class="hidden mt-5 rounded-2xl p-4 animate-pop">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h4 id="tpFeedbackTitle" class="font-bold text-base mb-1">Chính xác!</h4>
+                            <p class="text-sm">Đáp án: <strong id="tpAnswerWord" class="font-mono text-base"></strong> <span id="tpAnswerIpa" class="text-xs opacity-75"></span></p>
+                            <p id="tpFullExample" class="text-xs italic mt-1 opacity-90"></p>
+                        </div>
+                        <button onclick="speakCurrentTP()" class="bg-white/80 hover:bg-white text-slate-700 w-10 h-10 rounded-full flex items-center justify-center shadow-sm shrink-0">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: SPEED QUIZ -->
+        <section id="quizView" class="hidden animate-pop max-w-2xl mx-auto">
+            <div class="flex items-center justify-between mb-4">
+                <button onclick="goHome()" class="text-slate-600 hover:text-indigo-600 font-semibold text-sm flex items-center gap-2 bg-white px-3 py-2 rounded-xl shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Trang chủ
+                </button>
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1.5 bg-rose-100 text-rose-700 px-3 py-1.5 rounded-full text-sm font-bold">
+                        <i class="fa-solid fa-clock"></i> <span id="qzTimer">15</span>s
+                    </div>
+                    <div class="text-sm font-bold text-amber-800 bg-amber-100 px-3 py-1.5 rounded-full">
+                        <span id="qzCurrent">1</span> / <span id="qzTotal">10</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timer Bar -->
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-6">
+                <div id="qzTimerBar" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 transition-all duration-100" style="width: 100%"></div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-100 text-center">
+                <span id="qzUnitBadge" class="inline-block text-[11px] font-bold uppercase text-amber-700 bg-amber-50 px-3 py-1 rounded-full mb-3">Unit 1</span>
+                <p id="qzPromptLabel" class="text-xs text-slate-400 uppercase font-semibold mb-1">Chọn đáp án đúng:</p>
+                <h2 id="qzQuestion" class="font-display font-bold text-2xl sm:text-4xl text-slate-800 mb-2">Question</h2>
+                <div id="qzSubInfo" class="flex items-center justify-center gap-2 mb-6">
+                    <span id="qzPos" class="text-xs font-semibold bg-slate-100 text-slate-500 px-2.5 py-0.5 rounded-md">n.</span>
+                    <button id="qzSpeakBtn" onclick="speakCurrentQZ()" class="text-xs bg-sky-100 hover:bg-sky-200 text-sky-700 px-3 py-1 rounded-full font-semibold transition">
+                        <i class="fa-solid fa-volume-high mr-1"></i> Nghe
+                    </button>
+                </div>
+
+                <!-- 4 Options -->
+                <div id="qzOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 5: SUMMARY SCREEN -->
+        <section id="summaryView" class="hidden animate-pop max-w-xl mx-auto">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-indigo-100 text-center">
+                <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-amber-400 to-yellow-300 text-white flex items-center justify-center text-4xl mx-auto mb-4 shadow-lg">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800 mb-1">Hoàn thành phiên ôn tập!</h2>
+                <p class="text-slate-500 text-sm mb-6">Bạn đã làm rất tốt. Xem kết quả của mình nhé:</p>
+
+                <div class="grid grid-cols-3 gap-3 mb-6">
+                    <div class="bg-indigo-50 rounded-2xl p-3">
+                        <p class="text-xs text-indigo-600 font-semibold">Điểm XP</p>
+                        <p id="sumXp" class="font-display font-bold text-2xl text-indigo-800">+0</p>
+                    </div>
+                    <div class="bg-emerald-50 rounded-2xl p-3">
+                        <p class="text-xs text-emerald-600 font-semibold">Chính xác</p>
+                        <p id="sumAcc" class="font-display font-bold text-2xl text-emerald-800">0%</p>
+                    </div>
+                    <div class="bg-rose-50 rounded-2xl p-3">
+                        <p class="text-xs text-rose-600 font-semibold">Từ cần ôn</p>
+                        <p id="sumWeak" class="font-display font-bold text-2xl text-rose-800">0</p>
+                    </div>
+                </div>
+
+                <!-- Weak words list -->
+                <div id="sumWeakBox" class="hidden text-left bg-rose-50/60 border border-rose-100 rounded-2xl p-4 mb-6 max-h-48 overflow-y-auto">
+                    <h4 class="font-bold text-sm text-rose-700 mb-2"><i class="fa-solid fa-circle-exclamation mr-1"></i> Các từ cần luyện lại:</h4>
+                    <ul id="sumWeakList" class="space-y-1.5 text-sm"></ul>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <button id="retryWeakBtn" onclick="retryWeakWords()" class="hidden flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-3.5 px-5 rounded-xl shadow-md transition">
+                        <i class="fa-solid fa-rotate-right mr-1"></i> Ôn lại từ sai
+                    </button>
+                    <button onclick="goHome()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-5 rounded-xl shadow-md transition">
+                        <i class="fa-solid fa-house mr-1"></i> Về trang chủ
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 6: REVIEW LIST MODAL/VIEW -->
+        <section id="reviewView" class="hidden animate-pop max-w-3xl mx-auto">
+            <div class="flex items-center justify-between mb-4">
+                <button onclick="goHome()" class="text-slate-600 hover:text-indigo-600 font-semibold text-sm flex items-center gap-2 bg-white px-3 py-2 rounded-xl shadow-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Trang chủ
+                </button>
+                <button onclick="startReviewWeakSession()" id="practiceWeakBtn" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm px-4 py-2 rounded-xl shadow-sm transition">
+                    <i class="fa-solid fa-play mr-1"></i> Luyện ngay (Flashcard)
+                </button>
+            </div>
+            <div class="bg-white rounded-3xl p-6 shadow-xl border border-rose-100">
+                <h2 class="font-display font-bold text-2xl text-slate-800 mb-1 flex items-center gap-2">
+                    <i class="fa-solid fa-bookmark text-rose-500"></i> Danh sách từ cần ôn lại
+                </h2>
+                <p class="text-sm text-slate-500 mb-5">Những từ bạn đánh dấu "Chưa nhớ" hoặc trả lời sai sẽ tự động được lưu ở đây.</p>
+                <div id="reviewListContainer" class="space-y-3">
+                    <!-- Rendered dynamically -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Confirm Modal (No native alert/confirm) -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl animate-pop text-center">
+            <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-xl mx-auto mb-3">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-slate-800 mb-2">Đặt lại toàn bộ tiến độ?</h3>
+            <p class="text-sm text-slate-500 mb-5">Điểm XP, danh sách từ đã thuộc và từ cần ôn sẽ được xóa về 0.</p>
+            <div class="flex gap-3">
+                <button onclick="closeConfirmModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl transition">Hủy</button>
+                <button onclick="confirmResetProgress()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl transition">Đặt lại</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. VOCABULARY DATABASE (Units 1 - 6)
+        // ==========================================
+        const UNIT_META = [
+            { id: 1, title: "Unit 1: My New School", short: "Unit 1", icon: "fa-school", color: "from-sky-500 to-blue-600", bg: "bg-sky-50", text: "text-sky-700" },
+            { id: 2, title: "Unit 2: My House", short: "Unit 2", icon: "fa-house-chimney", color: "from-emerald-500 to-teal-600", bg: "bg-emerald-50", text: "text-emerald-700" },
+            { id: 3, title: "Unit 3: My Friends", short: "Unit 3", icon: "fa-user-group", color: "from-amber-400 to-orange-500", bg: "bg-amber-50", text: "text-amber-700" },
+            { id: 4, title: "Unit 4: My Neighbourhood", short: "Unit 4", icon: "fa-map-location-dot", color: "from-indigo-500 to-purple-600", bg: "bg-indigo-50", text: "text-indigo-700" },
+            { id: 5, title: "Unit 5: Natural Wonders", short: "Unit 5", icon: "fa-mountain-sun", color: "from-cyan-500 to-emerald-500", bg: "bg-cyan-50", text: "text-cyan-700" },
+            { id: 6, title: "Unit 6: Our Tet Holiday", short: "Unit 6", icon: "fa-fan", color: "from-rose-500 to-red-600", bg: "bg-rose-50", text: "text-rose-700" },
+            { id: 0, title: "Tổng hợp cả 6 Units", short: "Tất cả", icon: "fa-cubes", color: "from-violet-600 to-fuchsia-600", bg: "bg-violet-50", text: "text-violet-700" }
+        ];
+
+        const VOCAB_DATA = [
+            // --- UNIT 1 ---
+            { id: "1-1", unit: 1, word: "activity", pos: "n.", ipa: "", meaning: "hoạt động", example: "Our school has many after-school activities." },
+            { id: "1-2", unit: 1, word: "art", pos: "n.", ipa: "", meaning: "nghệ thuật; môn Mỹ thuật", example: "We study art on Friday." },
+            { id: "1-3", unit: 1, word: "boarding school", pos: "n.phr.", ipa: "", meaning: "trường nội trú", example: "My cousin studies at a boarding school." },
+            { id: "1-4", unit: 1, word: "borrow", pos: "v.", ipa: "", meaning: "mượn", example: "Can I borrow your ruler?" },
+            { id: "1-5", unit: 1, word: "break time", pos: "n.phr.", ipa: "", meaning: "giờ ra chơi", example: "We talk in the playground at break time." },
+            { id: "1-6", unit: 1, word: "calculator", pos: "n.", ipa: "", meaning: "máy tính cầm tay", example: "I use a calculator in maths lessons." },
+            { id: "1-7", unit: 1, word: "classmate", pos: "n.", ipa: "", meaning: "bạn cùng lớp", example: "Minh is my new classmate." },
+            { id: "1-8", unit: 1, word: "classroom", pos: "n.", ipa: "", meaning: "phòng học", example: "Our classroom is bright and clean." },
+            { id: "1-9", unit: 1, word: "compass", pos: "n.", ipa: "", meaning: "com-pa", example: "I draw a circle with a compass." },
+            { id: "1-10", unit: 1, word: "computer room", pos: "n.phr.", ipa: "", meaning: "phòng máy tính", example: "We have IT lessons in the computer room." },
+            { id: "1-11", unit: 1, word: "creative", pos: "adj.", ipa: "", meaning: "sáng tạo", example: "Lan is creative and enjoys drawing." },
+            { id: "1-12", unit: 1, word: "cycle", pos: "v.", ipa: "", meaning: "đi xe đạp", example: "I cycle to school every morning." },
+            { id: "1-13", unit: 1, word: "do", pos: "v.", ipa: "", meaning: "làm; tập", example: "We do homework after dinner." },
+            { id: "1-14", unit: 1, word: "equipment", pos: "n.", ipa: "", meaning: "thiết bị, dụng cụ", example: "The gym has modern equipment." },
+            { id: "1-15", unit: 1, word: "exercise", pos: "n.", ipa: "", meaning: "bài tập; hoạt động tập luyện", example: "We do an English exercise in class." },
+            { id: "1-16", unit: 1, word: "excited", pos: "adj.", ipa: "", meaning: "hào hứng, phấn khởi", example: "I am excited about my first day at school." },
+            { id: "1-17", unit: 1, word: "favourite", pos: "adj.", ipa: "", meaning: "yêu thích", example: "English is my favourite subject." },
+            { id: "1-18", unit: 1, word: "field", pos: "n.", ipa: "", meaning: "sân thể thao; bãi đất", example: "Students play football on the school field." },
+            { id: "1-19", unit: 1, word: "foreign language", pos: "n.phr.", ipa: "", meaning: "ngoại ngữ", example: "English is a foreign language in Viet Nam." },
+            { id: "1-20", unit: 1, word: "greenhouse", pos: "n.", ipa: "", meaning: "nhà kính", example: "Students grow vegetables in the greenhouse." },
+            { id: "1-21", unit: 1, word: "gym", pos: "n.", ipa: "", meaning: "phòng tập thể chất", example: "We exercise in the gym." },
+            { id: "1-22", unit: 1, word: "have", pos: "v.", ipa: "", meaning: "có học; dùng", example: "We have science on Tuesday." },
+            { id: "1-23", unit: 1, word: "heavy", pos: "adj.", ipa: "", meaning: "nặng", example: "My school bag is very heavy today." },
+            { id: "1-24", unit: 1, word: "history", pos: "n.", ipa: "", meaning: "lịch sử; môn Lịch sử", example: "We study history on Monday." },
+            { id: "1-25", unit: 1, word: "homework", pos: "n.", ipa: "", meaning: "bài tập về nhà", example: "I finish my homework before dinner." },
+            { id: "1-26", unit: 1, word: "international", pos: "adj.", ipa: "", meaning: "quốc tế", example: "She studies at an international school." },
+            { id: "1-27", unit: 1, word: "interview", pos: "n./v.", ipa: "", meaning: "cuộc phỏng vấn; phỏng vấn", example: "We interview a classmate about school life." },
+            { id: "1-28", unit: 1, word: "judo", pos: "n.", ipa: "", meaning: "môn võ judo", example: "Nam does judo after school." },
+            { id: "1-29", unit: 1, word: "knock", pos: "v.", ipa: "", meaning: "gõ cửa", example: "Please knock before you enter the room." },
+            { id: "1-30", unit: 1, word: "lesson", pos: "n.", ipa: "", meaning: "bài học, tiết học", example: "Our first lesson starts at 7:30 a.m." },
+            { id: "1-31", unit: 1, word: "library", pos: "n.", ipa: "", meaning: "thư viện", example: "I borrow books from the school library." },
+            { id: "1-32", unit: 1, word: "live", pos: "v.", ipa: "", meaning: "sống", example: "I live near my school." },
+            { id: "1-33", unit: 1, word: "locker", pos: "n.", ipa: "", meaning: "tủ cá nhân", example: "I keep my books in my locker." },
+            { id: "1-34", unit: 1, word: "lower secondary school", pos: "n.phr.", ipa: "", meaning: "trường trung học cơ sở", example: "My sister studies at a lower secondary school." },
+            { id: "1-35", unit: 1, word: "meet", pos: "v.", ipa: "", meaning: "gặp, làm quen", example: "I meet my teachers at school every day." },
+            { id: "1-36", unit: 1, word: "music", pos: "n.", ipa: "", meaning: "âm nhạc; môn Âm nhạc", example: "We have music on Thursday." },
+            { id: "1-37", unit: 1, word: "near", pos: "prep.", ipa: "", meaning: "gần", example: "My house is near the school." },
+            { id: "1-38", unit: 1, word: "new", pos: "adj.", ipa: "", meaning: "mới", example: "I have a new notebook." },
+            { id: "1-39", unit: 1, word: "notebook", pos: "n.", ipa: "", meaning: "vở ghi", example: "I write new words in my notebook." },
+            { id: "1-40", unit: 1, word: "pencil case", pos: "n.phr.", ipa: "", meaning: "hộp bút", example: "My pens are in the pencil case." },
+            { id: "1-41", unit: 1, word: "pencil sharpener", pos: "n.", ipa: "", meaning: "đồ gọt bút chì", example: "Can I use your pencil sharpener?" },
+            { id: "1-42", unit: 1, word: "play", pos: "v.", ipa: "", meaning: "chơi", example: "We play football after school." },
+            { id: "1-43", unit: 1, word: "playground", pos: "n.", ipa: "", meaning: "sân chơi", example: "The students are in the playground." },
+            { id: "1-44", unit: 1, word: "put on", pos: "v.phr.", ipa: "", meaning: "mặc, đội vào", example: "Put on your uniform before school." },
+            { id: "1-45", unit: 1, word: "quiet", pos: "adj.", ipa: "", meaning: "yên tĩnh", example: "The library is usually quiet." },
+            { id: "1-46", unit: 1, word: "ready", pos: "adj.", ipa: "", meaning: "sẵn sàng", example: "Are you ready for the lesson?" },
+            { id: "1-47", unit: 1, word: "remember", pos: "v.", ipa: "", meaning: "nhớ", example: "Remember to bring your calculator." },
+            { id: "1-48", unit: 1, word: "ride", pos: "v.", ipa: "", meaning: "đi bằng xe đạp/xe máy; cưỡi", example: "I ride my bike to school." },
+            { id: "1-49", unit: 1, word: "rubber", pos: "n.", ipa: "", meaning: "cục tẩy", example: "I need a rubber to correct this word." },
+            { id: "1-50", unit: 1, word: "ruler", pos: "n.", ipa: "", meaning: "thước kẻ", example: "I use a ruler to draw a straight line." },
+            { id: "1-51", unit: 1, word: "school", pos: "n.", ipa: "", meaning: "trường học", example: "My school is large and friendly." },
+            { id: "1-52", unit: 1, word: "school bag", pos: "n.phr.", ipa: "", meaning: "cặp học sinh", example: "My school bag is under the desk." },
+            { id: "1-53", unit: 1, word: "school garden", pos: "n.phr.", ipa: "", meaning: "vườn trường", example: "We grow flowers in the school garden." },
+            { id: "1-54", unit: 1, word: "school lunch", pos: "n.phr.", ipa: "", meaning: "bữa trưa ở trường", example: "We have school lunch at 11:30 a.m." },
+            { id: "1-55", unit: 1, word: "science", pos: "n.", ipa: "", meaning: "khoa học; môn Khoa học", example: "We do experiments in science." },
+            { id: "1-56", unit: 1, word: "share", pos: "v.", ipa: "", meaning: "chia sẻ, dùng chung", example: "I share a desk with my friend." },
+            { id: "1-57", unit: 1, word: "smart", pos: "adj.", ipa: "", meaning: "gọn gàng, bảnh bao, lịch sự", example: "You look smart in your new uniform." },
+            { id: "1-58", unit: 1, word: "special", pos: "adj.", ipa: "", meaning: "đặc biệt", example: "The first day at school is special." },
+            { id: "1-59", unit: 1, word: "study", pos: "v.", ipa: "", meaning: "học", example: "We study English every weekday." },
+            { id: "1-60", unit: 1, word: "subject", pos: "n.", ipa: "", meaning: "môn học", example: "What is your favourite subject?" },
+            { id: "1-61", unit: 1, word: "swimming pool", pos: "n.phr.", ipa: "", meaning: "bể bơi", example: "The school has a large swimming pool." },
+            { id: "1-62", unit: 1, word: "uniform", pos: "n.", ipa: "", meaning: "đồng phục", example: "Students wear a blue uniform." },
+            { id: "1-63", unit: 1, word: "wear", pos: "v.", ipa: "", meaning: "mặc, đeo", example: "We wear uniforms from Monday to Friday." },
+
+            // --- UNIT 2 ---
+            { id: "2-1", unit: 2, word: "shelf", pos: "n.", ipa: "/ʃelf/", meaning: "kệ, giá", example: "" },
+            { id: "2-2", unit: 2, word: "sink", pos: "n.", ipa: "/sɪŋk/", meaning: "bồn rửa", example: "" },
+            { id: "2-3", unit: 2, word: "sister", pos: "n.", ipa: "/ˈsɪstə(r)/", meaning: "chị/em gái", example: "" },
+            { id: "2-4", unit: 2, word: "small", pos: "adj.", ipa: "/smɔːl/", meaning: "nhỏ", example: "" },
+            { id: "2-5", unit: 2, word: "sofa", pos: "n.", ipa: "/ˈsəʊfə/", meaning: "ghế sofa", example: "" },
+            { id: "2-6", unit: 2, word: "strange", pos: "adj.", ipa: "/streɪndʒ/", meaning: "lạ, kỳ lạ", example: "" },
+            { id: "2-7", unit: 2, word: "television", pos: "n.", ipa: "/ˈtelɪvɪʒn/", meaning: "tivi", example: "" },
+            { id: "2-8", unit: 2, word: "toilet", pos: "n.", ipa: "/ˈtɔɪlət/", meaning: "nhà vệ sinh, bồn cầu", example: "" },
+            { id: "2-9", unit: 2, word: "town house", pos: "n.", ipa: "/ˈtaʊn haʊs/", meaning: "nhà phố", example: "" },
+            { id: "2-10", unit: 2, word: "uncle", pos: "n.", ipa: "/ˈʌŋkl/", meaning: "chú, bác, cậu", example: "" },
+            { id: "2-11", unit: 2, word: "under", pos: "prep.", ipa: "/ˈʌndə(r)/", meaning: "ở dưới", example: "" },
+            { id: "2-12", unit: 2, word: "wall", pos: "n.", ipa: "/wɔːl/", meaning: "bức tường", example: "" },
+            { id: "2-13", unit: 2, word: "wardrobe", pos: "n.", ipa: "/ˈwɔːdrəʊb/", meaning: "tủ quần áo", example: "" },
+            { id: "2-14", unit: 2, word: "where", pos: "adv.", ipa: "/weə(r)/", meaning: "ở đâu", example: "" },
+            { id: "2-15", unit: 2, word: "who", pos: "pron.", ipa: "/huː/", meaning: "ai", example: "" },
+            { id: "2-16", unit: 2, word: "window", pos: "n.", ipa: "/ˈwɪndəʊ/", meaning: "cửa sổ", example: "" },
+            { id: "2-17", unit: 2, word: "live in a town house", pos: "phr.", ipa: "", meaning: "sống trong một ngôi nhà phố", example: "" },
+            { id: "2-18", unit: 2, word: "live in a flat", pos: "phr.", ipa: "", meaning: "sống trong một căn hộ", example: "" },
+            { id: "2-19", unit: 2, word: "in the living room", pos: "phr.", ipa: "", meaning: "trong phòng khách", example: "" },
+            { id: "2-20", unit: 2, word: "in the kitchen", pos: "phr.", ipa: "", meaning: "trong phòng bếp", example: "" },
+            { id: "2-21", unit: 2, word: "on the shelf", pos: "phr.", ipa: "", meaning: "trên kệ", example: "" },
+            { id: "2-22", unit: 2, word: "next to the sofa", pos: "phr.", ipa: "", meaning: "bên cạnh ghế sofa", example: "" },
+            { id: "2-23", unit: 2, word: "under the desk", pos: "phr.", ipa: "", meaning: "dưới bàn học", example: "" },
+            { id: "2-24", unit: 2, word: "a beautiful garden", pos: "phr.", ipa: "", meaning: "một khu vườn đẹp", example: "" },
+            { id: "2-25", unit: 2, word: "a big wardrobe", pos: "phr.", ipa: "", meaning: "một chiếc tủ quần áo lớn", example: "" },
+
+            // --- UNIT 3 ---
+            { id: "3-1", unit: 3, word: "active", pos: "adj.", ipa: "/ˈæk.tɪv/", meaning: "năng động", example: "My friend is very active and enjoys playing sports." },
+            { id: "3-2", unit: 3, word: "appearance", pos: "n.", ipa: "/əˈpɪə.rəns/", meaning: "ngoại hình", example: "Her appearance has changed a lot." },
+            { id: "3-3", unit: 3, word: "beard", pos: "n.", ipa: "/bɪəd/", meaning: "râu", example: "My grandfather has a long beard." },
+            { id: "3-4", unit: 3, word: "boring", pos: "adj.", ipa: "/ˈbɔː.rɪŋ/", meaning: "nhàm chán", example: "The film is boring, so I don’t want to watch it again." },
+            { id: "3-5", unit: 3, word: "careful", pos: "adj.", ipa: "/ˈkeə.fəl/", meaning: "cẩn thận", example: "Be careful when you cross the street." },
+            { id: "3-6", unit: 3, word: "caring", pos: "adj.", ipa: "/ˈkeə.rɪŋ/", meaning: "chu đáo, biết quan tâm", example: "My best friend is very caring and helpful." },
+            { id: "3-7", unit: 3, word: "cheek", pos: "n.", ipa: "/tʃiːk/", meaning: "má", example: "She has rosy cheeks." },
+            { id: "3-8", unit: 3, word: "clever", pos: "adj.", ipa: "/ˈklev.ər/", meaning: "lanh lợi, thông minh", example: "Lan is a clever student." },
+            { id: "3-9", unit: 3, word: "confident", pos: "adj.", ipa: "/ˈkɒn.fɪ.dənt/", meaning: "tự tin", example: "He is confident when speaking English." },
+            { id: "3-10", unit: 3, word: "creative", pos: "adj.", ipa: "/kriˈeɪ.tɪv/", meaning: "sáng tạo", example: "She has many creative ideas." },
+            { id: "3-11", unit: 3, word: "friendly", pos: "adj.", ipa: "/ˈfrend.li/", meaning: "thân thiện", example: "My new classmate is very friendly." },
+            { id: "3-12", unit: 3, word: "funny", pos: "adj.", ipa: "/ˈfʌn.i/", meaning: "ngộ nghĩnh, khôi hài", example: "Tom is funny and makes everyone laugh." },
+            { id: "3-13", unit: 3, word: "hard-working", pos: "adj.", ipa: "/ˌhɑːd ˈwɜː.kɪŋ/", meaning: "chăm chỉ", example: "My brother is hard-working and responsible." },
+            { id: "3-14", unit: 3, word: "kind", pos: "adj.", ipa: "/kaɪnd/", meaning: "tốt bụng", example: "She is kind to everyone in her class." },
+            { id: "3-15", unit: 3, word: "loving", pos: "adj.", ipa: "/ˈlʌv.ɪŋ/", meaning: "giàu tình yêu thương", example: "My mother is a loving person." },
+            { id: "3-16", unit: 3, word: "patient", pos: "adj.", ipa: "/ˈpeɪ.ʃənt/", meaning: "kiên nhẫn", example: "A good teacher should be patient." },
+            { id: "3-17", unit: 3, word: "personality", pos: "n.", ipa: "/ˌpɜː.sən ˈæl.ə.ti/", meaning: "tính cách", example: "Personality is an important part of friendship." },
+            { id: "3-18", unit: 3, word: "pretty", pos: "adj.", ipa: "/ˈprɪt.i/", meaning: "xinh đẹp", example: "She is a pretty girl." },
+            { id: "3-19", unit: 3, word: "serious", pos: "adj.", ipa: "/ˈsɪə.ri.əs/", meaning: "nghiêm túc", example: "He is serious about his studies." },
+            { id: "3-20", unit: 3, word: "shy", pos: "adj.", ipa: "/ʃaɪ/", meaning: "nhút nhát, e dè", example: "She is shy when meeting new people." },
+            { id: "3-21", unit: 3, word: "shoulder", pos: "n.", ipa: "/ˈʃəʊl.dər/", meaning: "vai", example: "He carries the bag on his shoulder." },
+            { id: "3-22", unit: 3, word: "slim", pos: "adj.", ipa: "/slɪm/", meaning: "mảnh khảnh, thanh mảnh", example: "My sister is tall and slim." },
+            { id: "3-23", unit: 3, word: "tall", pos: "adj.", ipa: "/tɔːl/", meaning: "cao", example: "My friend is tall and strong." },
+            { id: "3-24", unit: 3, word: "talkative", pos: "adj.", ipa: "/ˈtɔː.kə.tɪv/", meaning: "nói nhiều, hoạt ngôn", example: "Mai is very talkative and friendly." },
+
+            // --- UNIT 4 ---
+            { id: "4-1", unit: 4, word: "art gallery", pos: "n.", ipa: "/ɑːt ˈɡæləri/", meaning: "Phòng trưng bày các tác phẩm nghệ thuật", example: "There is an art gallery near my school." },
+            { id: "4-2", unit: 4, word: "busy", pos: "adj.", ipa: "/ˈbɪzi/", meaning: "Đông đúc, nhộn nhịp, náo nhiệt", example: "The streets are very busy in the morning." },
+            { id: "4-3", unit: 4, word: "cathedral", pos: "n.", ipa: "/kəˈθiːdrəl/", meaning: "Nhà thờ lớn, thánh đường", example: "We visited a beautiful cathedral in the city centre." },
+            { id: "4-4", unit: 4, word: "cross", pos: "v.", ipa: "/krɒs/", meaning: "Băng qua, đi ngang qua", example: "Be careful when you cross the road." },
+            { id: "4-5", unit: 4, word: "dislike", pos: "v.", ipa: "/dɪsˈlaɪk/", meaning: "Không thích, ghét", example: "I dislike the noise in this busy street." },
+            { id: "4-6", unit: 4, word: "famous", pos: "adj.", ipa: "/ˈfeɪməs/", meaning: "Nổi tiếng", example: "My neighbourhood is famous for its street food." },
+            { id: "4-7", unit: 4, word: "narrow", pos: "adj.", ipa: "/ˈnærəʊ/", meaning: "Hẹp, chật hẹp", example: "This street is narrower than the main road." },
+            { id: "4-8", unit: 4, word: "outdoor", pos: "adj.", ipa: "/ˈaʊtdɔː(r)/", meaning: "Ở ngoài trời", example: "There is an outdoor playground near my house." },
+            { id: "4-9", unit: 4, word: "railway station", pos: "n.", ipa: "/ˈreɪlweɪ ˌsteɪʃn/", meaning: "Ga tàu hỏa", example: "The railway station is opposite the supermarket." },
+            { id: "4-10", unit: 4, word: "sandy", pos: "adj.", ipa: "/ˈsændi/", meaning: "Có cát, phủ cát", example: "There is a sandy beach near our town." },
+            { id: "4-11", unit: 4, word: "square", pos: "n.", ipa: "/skweə(r)/", meaning: "Quảng trường", example: "Many people walk around the square in the evening." },
+            { id: "4-12", unit: 4, word: "suburb", pos: "n.", ipa: "/ˈsʌbɜːb/", meaning: "Khu vực ngoại ô", example: "My aunt lives in a quiet suburb of the city." },
+            { id: "4-13", unit: 4, word: "turning", pos: "n.", ipa: "/ˈtɜːnɪŋ/", meaning: "Chỗ ngoặt, chỗ rẽ", example: "Take the first turning on the left." },
+            { id: "4-14", unit: 4, word: "workshop", pos: "n.", ipa: "/ˈwɜːkʃɒp/", meaning: "Phân xưởng, xưởng sản xuất hoặc sửa chữa", example: "There is a small repair workshop near my house." },
+            { id: "4-15", unit: 4, word: "neighbourhood", pos: "n.", ipa: "/ˈneɪbəhʊd/", meaning: "Khu phố, khu dân cư", example: "My neighbourhood is quiet and friendly." },
+            { id: "4-16", unit: 4, word: "describe", pos: "v.", ipa: "/dɪˈskraɪb/", meaning: "Miêu tả", example: "Can you describe your neighbourhood?" },
+            { id: "4-17", unit: 4, word: "direction", pos: "n.", ipa: "/dəˈrekʃn/", meaning: "Hướng, phương hướng; chỉ dẫn đường đi", example: "Can you give me directions to the museum?" },
+            { id: "4-18", unit: 4, word: "excited", pos: "adj.", ipa: "/ɪkˈsaɪtɪd/", meaning: "Hào hứng, phấn khích", example: "The children are excited about visiting the new park." },
+            { id: "4-19", unit: 4, word: "road", pos: "n.", ipa: "/rəʊd/", meaning: "Con đường", example: "The road to my school is wide and clean." },
+            { id: "4-20", unit: 4, word: "lost", pos: "adj.", ipa: "/lɒst/", meaning: "Bị lạc đường", example: "We got lost in the old part of the town." },
+            { id: "4-21", unit: 4, word: "straight", pos: "adj./adv.", ipa: "/streɪt/", meaning: "Thẳng, theo đường thẳng", example: "Go straight until you reach the park." },
+            { id: "4-22", unit: 4, word: "turn", pos: "v.", ipa: "/tɜːn/", meaning: "Rẽ, quay, đổi hướng", example: "Turn right at the traffic lights." },
+            { id: "4-23", unit: 4, word: "left", pos: "adj./adv./n.", ipa: "/left/", meaning: "Bên trái, sang trái", example: "The bookstore is on your left." },
+            { id: "4-24", unit: 4, word: "right", pos: "adj./adv./n.", ipa: "/raɪt/", meaning: "Bên phải, sang phải", example: "The hospital is on the right side of the street." },
+            { id: "4-25", unit: 4, word: "suggestion", pos: "n.", ipa: "/səˈdʒestʃən/", meaning: "Lời gợi ý, đề xuất", example: "Do you have any suggestions for our weekend trip?" },
+            { id: "4-26", unit: 4, word: "seafood", pos: "n.", ipa: "/ˈsiːfuːd/", meaning: "Hải sản", example: "This restaurant serves fresh seafood." },
+            { id: "4-27", unit: 4, word: "temple", pos: "n.", ipa: "/ˈtempl/", meaning: "Ngôi đền", example: "There is an old temple near the lake." },
+            { id: "4-28", unit: 4, word: "peaceful", pos: "adj.", ipa: "/ˈpiːsfl/", meaning: "Yên bình, thanh bình", example: "My neighbourhood is more peaceful than the city centre." },
+            { id: "4-29", unit: 4, word: "modern", pos: "adj.", ipa: "/ˈmɒdn/", meaning: "Hiện đại", example: "There are many modern buildings in this area." },
+            { id: "4-30", unit: 4, word: "boring", pos: "adj.", ipa: "/ˈbɔːrɪŋ/", meaning: "Nhàm chán, buồn tẻ", example: "Some people think small towns are boring." },
+            { id: "4-31", unit: 4, word: "convenient", pos: "adj.", ipa: "/kənˈviːniənt/", meaning: "Thuận tiện, tiện lợi", example: "Living near a supermarket is very convenient." },
+            { id: "4-32", unit: 4, word: "pagoda", pos: "n.", ipa: "/pəˈɡəʊdə/", meaning: "Ngôi chùa", example: "We visited a beautiful pagoda last Sunday." },
+            { id: "4-33", unit: 4, word: "tour", pos: "n.", ipa: "/tʊə(r)/", meaning: "Chuyến tham quan, chuyến du lịch", example: "We went on a walking tour of the old town." },
+            { id: "4-34", unit: 4, word: "culture", pos: "n.", ipa: "/ˈkʌltʃə(r)/", meaning: "Văn hóa", example: "The museum helps visitors learn about local culture." },
+            { id: "4-35", unit: 4, word: "guide", pos: "n./v.", ipa: "/ɡaɪd/", meaning: "Người hướng dẫn; hướng dẫn, chỉ đường", example: "A local guide showed us around the town." },
+            { id: "4-36", unit: 4, word: "factory", pos: "n.", ipa: "/ˈfæktəri/", meaning: "Nhà máy", example: "There is a small factory outside the town." },
+            { id: "4-37", unit: 4, word: "memorial", pos: "n.", ipa: "/məˈmɔːriəl/", meaning: "Đài tưởng niệm, công trình tưởng niệm", example: "The memorial is near the city square." },
+            { id: "4-38", unit: 4, word: "palace", pos: "n.", ipa: "/ˈpæləs/", meaning: "Cung điện", example: "The old palace attracts many visitors." },
+
+            // --- UNIT 5 ---
+            { id: "5-1", unit: 5, word: "alone", pos: "adv./adj.", ipa: "/əˈləʊn/", meaning: "một mình, đơn độc", example: "You mustn't walk alone in the forest." },
+            { id: "5-2", unit: 5, word: "amazing", pos: "adj.", ipa: "/əˈmeɪzɪŋ/", meaning: "tuyệt vời, đáng kinh ngạc", example: "This waterfall looks amazing in the morning." },
+            { id: "5-3", unit: 5, word: "area", pos: "n.", ipa: "/ˈeəriə/", meaning: "khu vực", example: "You mustn't camp in this area." },
+            { id: "5-4", unit: 5, word: "arrive", pos: "v.", ipa: "/əˈraɪv/", meaning: "đến, tới nơi", example: "We must arrive at the hotel before six." },
+            { id: "5-5", unit: 5, word: "Australia", pos: "n.", ipa: "/ɒˈstreɪliə/", meaning: "nước Úc", example: "Australia has many beautiful beaches." },
+            { id: "5-6", unit: 5, word: "backpack", pos: "n.", ipa: "/ˈbækpæk/", meaning: "ba lô", example: "There is a bottle of water in my backpack." },
+            { id: "5-7", unit: 5, word: "beach", pos: "n.", ipa: "/biːtʃ/", meaning: "bãi biển", example: "The children are playing on the beach." },
+            { id: "5-8", unit: 5, word: "boat", pos: "n.", ipa: "/bəʊt/", meaning: "thuyền", example: "We can take a boat across the river." },
+            { id: "5-9", unit: 5, word: "butter", pos: "n.", ipa: "/ˈbʌtə/", meaning: "bơ", example: "There is some butter on the table." },
+            { id: "5-10", unit: 5, word: "camping site", pos: "n.phr.", ipa: "/ˈkæmpɪŋ saɪt/", meaning: "khu cắm trại", example: "The camping site is near a small lake." },
+            { id: "5-11", unit: 5, word: "cave", pos: "n.", ipa: "/keɪv/", meaning: "hang động", example: "We can explore the cave with a guide." },
+            { id: "5-12", unit: 5, word: "charming", pos: "adj.", ipa: "/ˈtʃɑːmɪŋ/", meaning: "duyên dáng, hữu tình", example: "This small village is very charming." },
+            { id: "5-13", unit: 5, word: "clothes", pos: "n.", ipa: "/kləʊðz/", meaning: "quần áo", example: "You must bring warm clothes for the trip." },
+            { id: "5-14", unit: 5, word: "cold", pos: "adj.", ipa: "/kəʊld/", meaning: "lạnh", example: "It is cold in the mountains at night." },
+            { id: "5-15", unit: 5, word: "compass", pos: "n.", ipa: "/ˈkʌmpəs/", meaning: "la bàn", example: "We use a compass to find the way." },
+            { id: "5-16", unit: 5, word: "day", pos: "n.", ipa: "/deɪ/", meaning: "ngày", example: "We spend one day at the beach." },
+            { id: "5-17", unit: 5, word: "deep", pos: "adj.", ipa: "/diːp/", meaning: "sâu", example: "The river is deep, so don't swim here." },
+            { id: "5-18", unit: 5, word: "desert", pos: "n.", ipa: "/ˈdezət/", meaning: "sa mạc", example: "There isn't much water in the desert." },
+            { id: "5-19", unit: 5, word: "empty", pos: "adj.", ipa: "/ˈempti/", meaning: "trống, rỗng", example: "My water bottle is empty." },
+            { id: "5-20", unit: 5, word: "explore", pos: "v.", ipa: "/ɪkˈsplɔː/", meaning: "khám phá", example: "We want to explore the island on foot." },
+            { id: "5-21", unit: 5, word: "famous", pos: "adj.", ipa: "/ˈfeɪməs/", meaning: "nổi tiếng", example: "Ha Long Bay is famous for its islands." },
+            { id: "5-22", unit: 5, word: "forest", pos: "n.", ipa: "/ˈfɒrɪst/", meaning: "khu rừng", example: "We mustn't leave rubbish in the forest." },
+            { id: "5-23", unit: 5, word: "fridge", pos: "n.", ipa: "/frɪdʒ/", meaning: "tủ lạnh", example: "There is some milk in the fridge." },
+            { id: "5-24", unit: 5, word: "furniture", pos: "n.", ipa: "/ˈfɜːnɪtʃə/", meaning: "đồ nội thất", example: "Our room has some simple furniture." },
+            { id: "5-25", unit: 5, word: "geography", pos: "n.", ipa: "/dʒiˈɒɡrəfi/", meaning: "môn Địa lý", example: "We learn about mountains in geography class." },
+            { id: "5-26", unit: 5, word: "group", pos: "n.", ipa: "/ɡruːp/", meaning: "nhóm, đoàn", example: "You must stay with your group." },
+            { id: "5-27", unit: 5, word: "guide", pos: "n.", ipa: "/ɡaɪd/", meaning: "hướng dẫn viên; người hướng dẫn", example: "The guide shows us the way to the cave." },
+            { id: "5-28", unit: 5, word: "hat", pos: "n.", ipa: "/hæt/", meaning: "mũ, nón", example: "You should wear a hat on sunny days." },
+            { id: "5-29", unit: 5, word: "head", pos: "n.", ipa: "/hed/", meaning: "đầu", example: "My head hurts after a long walk." },
+            { id: "5-30", unit: 5, word: "holiday", pos: "n.", ipa: "/ˈhɒlədeɪ/", meaning: "kỳ nghỉ", example: "My family visits the beach on holiday." },
+            { id: "5-31", unit: 5, word: "hot", pos: "adj.", ipa: "/hɒt/", meaning: "nóng", example: "The sand is hot in the afternoon." },
+            { id: "5-32", unit: 5, word: "hotel", pos: "n.", ipa: "/həʊˈtel/", meaning: "khách sạn", example: "Our hotel is near the sea." },
+            { id: "5-33", unit: 5, word: "hurry up", pos: "phr.v.", ipa: "/ˌhʌri ˈʌp/", meaning: "nhanh lên, khẩn trương lên", example: "Hurry up! The bus leaves in five minutes." },
+            { id: "5-34", unit: 5, word: "hurt", pos: "v.", ipa: "/hɜːt/", meaning: "làm đau, bị đau", example: "Be careful! The rocks can hurt your feet." },
+            { id: "5-35", unit: 5, word: "island", pos: "n.", ipa: "/ˈaɪlənd/", meaning: "hòn đảo", example: "There is a small village on the island." },
+            { id: "5-36", unit: 5, word: "item", pos: "n.", ipa: "/ˈaɪtəm/", meaning: "món đồ, vật dụng", example: "A map is a useful item for our trip." },
+            { id: "5-37", unit: 5, word: "kite", pos: "n.", ipa: "/kaɪt/", meaning: "diều", example: "We can fly a kite on the beach." },
+            { id: "5-38", unit: 5, word: "know", pos: "v.", ipa: "/nəʊ/", meaning: "biết, hiểu biết", example: "Do you know the name of this mountain?" },
+            { id: "5-39", unit: 5, word: "landscape", pos: "n.", ipa: "/ˈlændskeɪp/", meaning: "cảnh quan, phong cảnh", example: "The landscape is beautiful after the rain." },
+            { id: "5-40", unit: 5, word: "large", pos: "adj.", ipa: "/lɑːdʒ/", meaning: "lớn, rộng", example: "There is a large lake near our school." },
+            { id: "5-41", unit: 5, word: "lesson", pos: "n.", ipa: "/ˈlesn/", meaning: "bài học, tiết học", example: "Our geography lesson starts at eight." },
+            { id: "5-42", unit: 5, word: "lost", pos: "adj.", ipa: "/lɒst/", meaning: "bị lạc đường", example: "We're lost. Let's call our guide." },
+            { id: "5-43", unit: 5, word: "luggage", pos: "n.", ipa: "/ˈlʌɡɪdʒ/", meaning: "hành lý", example: "We don't have much luggage for the trip." },
+            { id: "5-44", unit: 5, word: "meat", pos: "n.", ipa: "/miːt/", meaning: "thịt", example: "We need some meat for dinner." },
+            { id: "5-45", unit: 5, word: "mountain", pos: "n.", ipa: "/ˈmaʊntɪn/", meaning: "ngọn núi", example: "We can see a high mountain from here." },
+            { id: "5-46", unit: 5, word: "museum", pos: "n.", ipa: "/mjuˈziːəm/", meaning: "bảo tàng", example: "You mustn't make noise in the museum." },
+            { id: "5-47", unit: 5, word: "natural", pos: "adj.", ipa: "/ˈnætʃrəl/", meaning: "thuộc về tự nhiên", example: "The island is famous for its natural beauty." },
+            { id: "5-48", unit: 5, word: "necessary", pos: "adj.", ipa: "/ˈnesəsəri/", meaning: "cần thiết", example: "Warm clothes are necessary for this trip." },
+            { id: "5-49", unit: 5, word: "now", pos: "adv.", ipa: "/naʊ/", meaning: "bây giờ, hiện tại", example: "We are getting ready for the trip now." },
+            { id: "5-50", unit: 5, word: "overnight", pos: "adv./adj.", ipa: "/ˌəʊvəˈnaɪt/", meaning: "qua đêm", example: "We're staying overnight at a campsite." },
+            { id: "5-51", unit: 5, word: "picnic", pos: "n.", ipa: "/ˈpɪknɪk/", meaning: "buổi dã ngoại", example: "Let's have a picnic near the lake." },
+            { id: "5-52", unit: 5, word: "picture", pos: "n.", ipa: "/ˈpɪktʃə/", meaning: "bức tranh, hình ảnh", example: "This picture shows a beautiful waterfall." },
+            { id: "5-53", unit: 5, word: "plaster", pos: "n.", ipa: "/ˈplɑːstə/", meaning: "băng cá nhân", example: "I have a small cut, so I need a plaster." },
+            { id: "5-54", unit: 5, word: "practice", pos: "v.", ipa: "/ˈpræktɪs/", meaning: "luyện tập, thực hành", example: "We practice English in our geography club." },
+            { id: "5-55", unit: 5, word: "question", pos: "n.", ipa: "/ˈkwestʃən/", meaning: "câu hỏi", example: "I have a question about this island." },
+            { id: "5-56", unit: 5, word: "remember", pos: "v.", ipa: "/rɪˈmembə/", meaning: "nhớ, ghi nhớ", example: "Remember to bring a hat and some water." },
+            { id: "5-57", unit: 5, word: "river", pos: "n.", ipa: "/ˈrɪvə/", meaning: "dòng sông, con sông", example: "A small river runs through the forest." },
+            { id: "5-58", unit: 5, word: "rock", pos: "n.", ipa: "/rɒk/", meaning: "tảng đá, hòn đá", example: "There is a big rock near the river." },
+            { id: "5-59", unit: 5, word: "scenery", pos: "n.", ipa: "/ˈsiːnəri/", meaning: "phong cảnh", example: "We stop to enjoy the beautiful scenery." },
+            { id: "5-60", unit: 5, word: "scissors", pos: "n.", ipa: "/ˈsɪzəz/", meaning: "cái kéo", example: "These scissors are for cutting paper." },
+            { id: "5-61", unit: 5, word: "seafood", pos: "n.", ipa: "/ˈsiːfuːd/", meaning: "hải sản", example: "We eat fresh seafood by the sea." },
+            { id: "5-62", unit: 5, word: "shoe", pos: "n.", ipa: "/ʃuː/", meaning: "chiếc giày", example: "I can't find my left shoe." },
+            { id: "5-63", unit: 5, word: "sleeping bag", pos: "n.phr.", ipa: "/ˈsliːpɪŋ bæɡ/", meaning: "túi ngủ", example: "I need a sleeping bag for camping." },
+            { id: "5-64", unit: 5, word: "snow", pos: "n.", ipa: "/snəʊ/", meaning: "tuyết", example: "There is snow on the top of the mountain." },
+            { id: "5-65", unit: 5, word: "special", pos: "adj.", ipa: "/ˈspeʃl/", meaning: "đặc biệt", example: "This cave is a special place to visit." },
+            { id: "5-66", unit: 5, word: "sugar", pos: "n.", ipa: "/ˈʃʊɡə/", meaning: "đường", example: "Would you like some sugar in your tea?" },
+            { id: "5-67", unit: 5, word: "summer", pos: "n.", ipa: "/ˈsʌmə/", meaning: "mùa hè", example: "We often go to the beach in summer." },
+            { id: "5-68", unit: 5, word: "sunny", pos: "adj.", ipa: "/ˈsʌni/", meaning: "có nắng, trời nắng", example: "It is sunny, so let's go for a walk." },
+            { id: "5-69", unit: 5, word: "sunscreen", pos: "n.", ipa: "/ˈsʌnskriːn/", meaning: "kem chống nắng", example: "You must put on sunscreen at the beach." },
+            { id: "5-70", unit: 5, word: "sure", pos: "adj.", ipa: "/ʃʊə/", meaning: "chắc chắn", example: "Are you sure this is the right road?" },
+            { id: "5-71", unit: 5, word: "T-shirts", pos: "n.", ipa: "/ˈtiː ʃɜːts/", meaning: "những chiếc áo phông", example: "We bring two T-shirts for the weekend trip." },
+            { id: "5-72", unit: 5, word: "tea", pos: "n.", ipa: "/tiː/", meaning: "trà", example: "My mother wants a cup of tea." },
+            { id: "5-73", unit: 5, word: "time", pos: "n.", ipa: "/taɪm/", meaning: "thời gian; giờ", example: "What time do we meet at the station?" },
+            { id: "5-74", unit: 5, word: "truth", pos: "n.", ipa: "/truːθ/", meaning: "sự thật", example: "You must tell the truth to your teacher." },
+            { id: "5-75", unit: 5, word: "understand", pos: "v.", ipa: "/ˌʌndəˈstænd/", meaning: "hiểu", example: "I don't understand this question." },
+            { id: "5-76", unit: 5, word: "water", pos: "n.", ipa: "/ˈwɔːtə/", meaning: "nước", example: "We must bring enough water for the walk." },
+            { id: "5-77", unit: 5, word: "waterfall", pos: "n.", ipa: "/ˈwɔːtəfɔːl/", meaning: "thác nước", example: "There is a beautiful waterfall near my village." },
+            { id: "5-78", unit: 5, word: "waterproof", pos: "adj.", ipa: "/ˈwɔːtəpruːf/", meaning: "chống thấm nước, không thấm nước", example: "A waterproof coat keeps us dry in the rain." },
+            { id: "5-79", unit: 5, word: "wonder", pos: "n.", ipa: "/ˈwʌndə/", meaning: "kỳ quan; điều kỳ diệu", example: "This cave is a natural wonder." },
+            { id: "5-80", unit: 5, word: "world", pos: "n.", ipa: "/wɜːld/", meaning: "thế giới", example: "There are many natural wonders around the world." },
+
+            // --- UNIT 6 ---
+            { id: "6-1", unit: 6, word: "apricot blossom", pos: "n.phr.", ipa: "/ˈeɪprɪkɒt ˈblɒsəm/", meaning: "hoa mai", example: "People buy apricot blossoms for Tet in the south." },
+            { id: "6-2", unit: 6, word: "behave", pos: "v.", ipa: "/bɪˈheɪv/", meaning: "ứng xử", example: "Children should behave well during Tet." },
+            { id: "6-3", unit: 6, word: "behavior", pos: "n.", ipa: "/bɪˈheɪvjə(r)/", meaning: "sự ứng xử", example: "Good behavior makes everyone happy." },
+            { id: "6-4", unit: 6, word: "backward", pos: "adj./adv.", ipa: "/ˈbækwəd/", meaning: "thụt lùi, lạc hậu", example: "That is a backward idea." },
+            { id: "6-5", unit: 6, word: "belief", pos: "n.", ipa: "/bɪˈliːf/", meaning: "niềm tin", example: "People have different beliefs about the New Year." },
+            { id: "6-6", unit: 6, word: "believe in", pos: "v.phr.", ipa: "/bɪˈliːv ɪn/", meaning: "tin vào", example: "Many people believe in good luck at Tet." },
+            { id: "6-7", unit: 6, word: "celebrate", pos: "v.", ipa: "/ˈselɪbreɪt/", meaning: "tổ chức ăn mừng, tổ chức kỉ niệm", example: "We celebrate Tet with our family." },
+            { id: "6-8", unit: 6, word: "celebration", pos: "n.", ipa: "/ˌselɪˈbreɪʃn/", meaning: "sự ăn mừng", example: "Tet is the biggest celebration in Viet Nam." },
+            { id: "6-9", unit: 6, word: "cheer", pos: "v.", ipa: "/tʃɪə(r)/", meaning: "ăn mừng", example: "Everyone cheers when the fireworks start." },
+            { id: "6-10", unit: 6, word: "cheerful", pos: "adj.", ipa: "/ˈtʃɪəfl/", meaning: "vui vẻ", example: "She looks very cheerful in her new dress." },
+            { id: "6-11", unit: 6, word: "decorate", pos: "v.", ipa: "/ˈdekəreɪt/", meaning: "trang trí", example: "We decorate our house with flowers." },
+            { id: "6-12", unit: 6, word: "decoration", pos: "n.", ipa: "/ˌdekəˈreɪʃn/", meaning: "sự trang trí", example: "The Tet decorations are very colourful." },
+            { id: "6-13", unit: 6, word: "decorator", pos: "n.", ipa: "/ˈdekəreɪtə(r)/", meaning: "người trang trí", example: "He is a good decorator." },
+            { id: "6-14", unit: 6, word: "decorative", pos: "adj.", ipa: "/ˈdekərətɪv/", meaning: "trang hoàng", example: "We put decorative lights on the tree." },
+            { id: "6-15", unit: 6, word: "family gathering", pos: "n.phr.", ipa: "/ˈfæməli ˈɡæðərɪŋ/", meaning: "sự sum họp gia đình", example: "Tet is a time for family gatherings." },
+            { id: "6-16", unit: 6, word: "fireworks", pos: "n.", ipa: "/ˈfaɪəwɜːks/", meaning: "pháo hoa", example: "We watch fireworks on New Year's Eve." },
+            { id: "6-17", unit: 6, word: "first foot", pos: "n./v.", ipa: "/fɜːst fʊt/", meaning: "xông đất", example: "My uncle is the first foot at our house this year." },
+            { id: "6-18", unit: 6, word: "luck", pos: "n.", ipa: "/lʌk/", meaning: "may mắn", example: "I wish you good luck in the new year." },
+            { id: "6-19", unit: 6, word: "lucky money", pos: "n.phr.", ipa: "/ˈlʌki ˈmʌni/", meaning: "tiền lì xì", example: "Children love getting lucky money at Tet." },
+            { id: "6-20", unit: 6, word: "lunar", pos: "adj.", ipa: "/ˈluːnə(r)/", meaning: "thuộc mặt trăng (thuộc âm lịch)", example: "Tet is the Vietnamese Lunar New Year." },
+            { id: "6-21", unit: 6, word: "lean pork paste", pos: "n.phr.", ipa: "/liːn pɔːk peɪst/", meaning: "giò lụa", example: "We often eat lean pork paste during Tet." },
+            { id: "6-22", unit: 6, word: "jellied meat", pos: "n.phr.", ipa: "/ˈdʒelid miːt/", meaning: "thịt đông", example: "Jellied meat is a traditional dish in northern Viet Nam." },
+            { id: "6-23", unit: 6, word: "Kitchen God", pos: "n.phr.", ipa: "/ˈkɪtʃɪn ɡɒd/", meaning: "Thần bếp (Táo quân)", example: "We worship the Kitchen God before Tet." },
+            { id: "6-24", unit: 6, word: "kumquat tree", pos: "n.phr.", ipa: "/ˈkʌmkwɒt triː/", meaning: "cây quất", example: "My father buys a kumquat tree for our living room." },
+            { id: "6-25", unit: 6, word: "parallel couplet", pos: "n.phr.", ipa: "/ˈpærəlel ˈkʌplət/", meaning: "câu đối", example: "They hang red parallel couplets on the wall." },
+            { id: "6-26", unit: 6, word: "peach blossom", pos: "n.phr.", ipa: "/piːtʃ ˈblɒsəm/", meaning: "hoa đào", example: "Peach blossoms are popular in northern Viet Nam." },
+            { id: "6-27", unit: 6, word: "pickled onion", pos: "n.phr.", ipa: "/ˈpɪkld ˈʌnjən/", meaning: "dưa muối", example: "We eat Banh chung with pickled onions." },
+            { id: "6-28", unit: 6, word: "relative", pos: "n.", ipa: "/ˈrelətɪv/", meaning: "người thân, họ hàng", example: "We visit our relatives during Tet." },
+            { id: "6-29", unit: 6, word: "the new year tree", pos: "n.phr.", ipa: "/ðə njuː jɪə triː/", meaning: "cây nêu", example: "Some families put up the new year tree." },
+            { id: "6-30", unit: 6, word: "exchange new year's wishes", pos: "v.phr.", ipa: "/ɪksˈtʃeɪndʒ njuː jɪəz ˈwɪʃɪz/", meaning: "chúc tết", example: "People exchange New Year's wishes at Tet." },
+            { id: "6-31", unit: 6, word: "make a wish", pos: "v.phr.", ipa: "/meɪk ə wɪʃ/", meaning: "ước một điều ước", example: "Close your eyes and make a wish." }
+        ];
+
+        // ==========================================
+        // 2. STATE & LOCALSTORAGE
+        // ==========================================
+        const STORAGE_KEY = "active_recall_en6_v1";
+        let state = {
+            xp: 0,
+            streak: 0,
+            mastered: [], // array of vocab ids
+            weak: [],     // array of vocab ids
+            accent: "en-US"
+        };
+
+        let selectedUnit = 1;
+        let currentMode = "flashcard";
+        let sessionQueue = [];
+        let sessionIndex = 0;
+        let sessionInitialTotal = 0;
+        let sessionXp = 0;
+        let sessionCorrect = 0;
+        let sessionAttempts = 0;
+        let sessionWeak = []; // ids missed in this session
+        let quizTimerInterval = null;
+        let quizTimeLeft = 15;
+        let quizLocked = false;
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    state = { ...state, ...parsed };
+                }
+            } catch (e) { console.warn("Could not load state", e); }
+            updateHeaderStats();
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) { console.warn("Could not save state", e); }
+            updateHeaderStats();
+        }
+
+        function updateHeaderStats() {
+            document.getElementById("xpDisplay").textContent = state.xp;
+            document.getElementById("streakDisplay").textContent = state.streak;
+            document.getElementById("weakCountBadge").textContent = state.weak.length;
+            const accShort = state.accent === "en-US" ? "US" : "UK";
+            document.getElementById("accentLabel").textContent = accShort;
+            document.getElementById("accentLabelMobile").textContent = accShort;
+        }
+
+        function toggleAccent() {
+            state.accent = state.accent === "en-US" ? "en-GB" : "en-US";
+            saveState();
+            speakText("Hello!");
+        }
+
+        function markMastered(id) {
+            if (!state.mastered.includes(id)) state.mastered.push(id);
+            state.weak = state.weak.filter(w => w !== id);
+            saveState();
+        }
+
+        function markWeak(id) {
+            if (!state.weak.includes(id)) state.weak.push(id);
+            if (!sessionWeak.includes(id)) sessionWeak.push(id);
+            saveState();
+        }
+
+        // ==========================================
+        // 3. SPEECH & SOUND EFFECTS
+        // ==========================================
+        function speakText(text) {
+            if (!('speechSynthesis' in window) || !text) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = state.accent;
+            utter.rate = 0.92;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function playTone(type) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                if (type === "correct") {
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.12);
+                    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.25);
+                } else {
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(220, ctx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(160, ctx.currentTime + 0.18);
+                    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.22);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.22);
+                }
+            } catch (e) {}
+        }
+
+        // ==========================================
+        // 4. NAVIGATION & DASHBOARD
+        // ==========================================
+        function showView(viewId) {
+            clearInterval(quizTimerInterval);
+            ["dashboardView", "flashcardView", "typingView", "quizView", "summaryView", "reviewView"].forEach(id => {
+                document.getElementById(id).classList.add("hidden");
+            });
+            document.getElementById(viewId).classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function goHome() {
+            renderUnits();
+            showView("dashboardView");
+        }
+
+        function renderUnits() {
+            const grid = document.getElementById("unitGrid");
+            grid.innerHTML = "";
+            UNIT_META.forEach(u => {
+                const words = u.id === 0 ? VOCAB_DATA : VOCAB_DATA.filter(w => w.unit === u.id);
+                const masteredCount = words.filter(w => state.mastered.includes(w.id)).length;
+                const pct = words.length ? Math.round((masteredCount / words.length) * 100) : 0;
+                const isSelected = selectedUnit === u.id;
+
+                const card = document.createElement("button");
+                card.onclick = () => { selectedUnit = u.id; renderUnits(); };
+                card.className = `text-left p-4 rounded-2xl border-2 transition-all bg-white shadow-sm hover:shadow-md ${
+                    isSelected ? "border-indigo-500 ring-2 ring-indigo-100 scale-[1.01]" : "border-slate-100 hover:border-indigo-200"
+                }`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between mb-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr ${u.color} text-white flex items-center justify-center shadow-sm">
+                            <i class="fa-solid ${u.icon}"></i>
+                        </div>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full ${u.bg} ${u.text}">${words.length} từ</span>
+                    </div>
+                    <h4 class="font-display font-bold text-slate-800 text-sm sm:text-base mb-1">${u.title}</h4>
+                    <div class="flex items-center justify-between text-xs text-slate-500 mb-1.5">
+                        <span>Đã thuộc: ${masteredCount}/${words.length}</span>
+                        <span class="font-bold ${pct === 100 ? 'text-emerald-600' : 'text-indigo-600'}">${pct}%</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full bg-gradient-to-r ${u.color} transition-all duration-500" style="width: ${pct}%"></div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            const meta = UNIT_META.find(m => m.id === selectedUnit);
+            document.getElementById("selectedUnitLabel").textContent = meta ? `(${meta.short})` : "";
+        }
+
+        function shuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startGame(mode, customList = null) {
+            currentMode = mode;
+            const pool = customList || (selectedUnit === 0 ? VOCAB_DATA : VOCAB_DATA.filter(w => w.unit === selectedUnit));
+            if (!pool.length) return;
+
+            sessionQueue = shuffle(pool);
+            // Limit huge "All 6 Units" quiz/typing sessions to 20 random words for fun pace, flashcards allow all or 20
+            if (selectedUnit === 0 && !customList && mode !== "flashcard") {
+                sessionQueue = sessionQueue.slice(0, 20);
+            }
+            sessionInitialTotal = sessionQueue.length;
+            sessionIndex = 0;
+            sessionXp = 0;
+            sessionCorrect = 0;
+            sessionAttempts = 0;
+            sessionWeak = [];
+
+            if (mode === "flashcard") {
+                showView("flashcardView");
+                renderFlashcard();
+            } else if (mode === "typing") {
+                showView("typingView");
+                renderTyping();
+            } else if (mode === "quiz") {
+                showView("quizView");
+                renderQuiz();
+            }
+        }
+
+        // ==========================================
+        // 5. FLASHCARD MODE
+        // ==========================================
+        function renderFlashcard() {
+            if (sessionIndex >= sessionQueue.length) {
+                showSummary();
+                return;
+            }
+            const item = sessionQueue[sessionIndex];
+            const inner = document.getElementById("flashcardInner");
+            inner.classList.remove("flipped");
+            document.getElementById("fcFlipPrompt").classList.remove("hidden");
+            document.getElementById("fcRateButtons").classList.add("hidden");
+
+            document.getElementById("fcCurrent").textContent = Math.min(sessionIndex + 1, sessionQueue.length);
+            document.getElementById("fcTotal").textContent = sessionQueue.length;
+            document.getElementById("fcProgressBar").style.width = `${(sessionIndex / sessionQueue.length) * 100}%`;
+
+            document.getElementById("fcUnitBadge").textContent = `Unit ${item.unit}`;
+            document.getElementById("fcWord").textContent = item.word;
+            document.getElementById("fcPos").textContent = item.pos;
+            document.getElementById("fcIpa").textContent = item.ipa || "";
+            document.getElementById("fcMeaning").textContent = item.meaning;
+
+            const exBox = document.getElementById("fcExampleBox");
+            if (item.example) {
+                exBox.classList.remove("hidden");
+                document.getElementById("fcExample").textContent = `"${item.example}"`;
+            } else {
+                exBox.classList.add("hidden");
+            }
+        }
+
+        function flipCard() {
+            const inner = document.getElementById("flashcardInner");
+            const isFlipped = inner.classList.toggle("flipped");
+            if (isFlipped) {
+                document.getElementById("fcFlipPrompt").classList.add("hidden");
+                document.getElementById("fcRateButtons").classList.remove("hidden");
+            } else {
+                document.getElementById("fcFlipPrompt").classList.remove("hidden");
+                document.getElementById("fcRateButtons").classList.add("hidden");
+            }
+        }
+
+        function speakCurrentFC() {
+            if (sessionQueue[sessionIndex]) speakText(sessionQueue[sessionIndex].word);
+        }
+
+        function speakExampleFC() {
+            if (sessionQueue[sessionIndex]?.example) speakText(sessionQueue[sessionIndex].example);
+        }
+
+        function rateCard(level) {
+            const item = sessionQueue[sessionIndex];
+            sessionAttempts++;
+            if (level === "easy") {
+                sessionCorrect++;
+                state.xp += 10;
+                sessionXp += 10;
+                state.streak++;
+                markMastered(item.id);
+                playTone("correct");
+            } else if (level === "medium") {
+                state.xp += 4;
+                sessionXp += 4;
+                // Re-insert near the end
+                sessionQueue.push(item);
+            } else {
+                state.streak = 0;
+                markWeak(item.id);
+                playTone("wrong");
+                // Re-insert 2 cards later for immediate active recall
+                const insertPos = Math.min(sessionIndex + 3, sessionQueue.length);
+                sessionQueue.splice(insertPos, 0, item);
+            }
+            saveState();
+            sessionIndex++;
+            renderFlashcard();
+        }
+
+        // ==========================================
+        // 6. TYPING CHALLENGE MODE
+        // ==========================================
+        function makeCloze(example, word) {
+            if (!example) return "";
+            const regex = new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, "gi");
+            if (regex.test(example)) {
+                return example.replace(regex, "__________");
+            }
+            return example.replace(new RegExp(word.split(" ")[0], "i"), "______");
+        }
+
+        function renderTyping() {
+            if (sessionIndex >= sessionQueue.length) {
+                showSummary();
+                return;
+            }
+            const item = sessionQueue[sessionIndex];
+            document.getElementById("tpCurrent").textContent = sessionIndex + 1;
+            document.getElementById("tpTotal").textContent = sessionQueue.length;
+            document.getElementById("tpProgressBar").style.width = `${(sessionIndex / sessionQueue.length) * 100}%`;
+
+            document.getElementById("tpUnitBadge").textContent = `Unit ${item.unit}`;
+            document.getElementById("tpPos").textContent = item.pos;
+            document.getElementById("tpMeaning").textContent = item.meaning;
+
+            const exBox = document.getElementById("tpExampleBox");
+            if (item.example) {
+                exBox.classList.remove("hidden");
+                document.getElementById("tpClozeExample").textContent = makeCloze(item.example, item.word);
+            } else {
+                exBox.classList.add("hidden");
+            }
+
+            const input = document.getElementById("tpInput");
+            input.value = "";
+            input.disabled = false;
+            input.className = "w-full px-5 py-4 text-lg font-bold text-center rounded-2xl border-2 border-slate-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-100 outline-none transition";
+            input.focus();
+
+            document.getElementById("tpHintArea").classList.add("hidden");
+            document.getElementById("tpHintBtn").classList.remove("hidden");
+            document.getElementById("tpSubmitBtn").classList.remove("hidden");
+            document.getElementById("tpNextBtn").classList.add("hidden");
+            document.getElementById("tpFeedback").classList.add("hidden");
+        }
+
+        function showTypingHint() {
+            const word = sessionQueue[sessionIndex].word;
+            const hint = word.split("").map((ch, idx) => (ch === " " || ch === "-" || idx === 0 || idx === word.length - 1 ? ch : "_")).join(" ");
+            document.getElementById("tpHintText").textContent = `${hint} (${word.length} ký tự)`;
+            document.getElementById("tpHintArea").classList.remove("hidden");
+        }
+
+        function checkTypingAnswer() {
+            const input = document.getElementById("tpInput");
+            if (input.disabled) {
+                nextTypingQuestion();
+                return;
+            }
+            const item = sessionQueue[sessionIndex];
+            const userVal = input.value.trim().toLowerCase().replace(/\s+/g, " ");
+            const targetVal = item.word.trim().toLowerCase().replace(/\s+/g, " ");
+
+            input.disabled = true;
+            sessionAttempts++;
+
+            const fb = document.getElementById("tpFeedback");
+            fb.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "border", "border-emerald-200", "bg-rose-50", "text-rose-800", "border-rose-200");
+
+            if (userVal === targetVal) {
+                sessionCorrect++;
+                state.xp += 15;
+                sessionXp += 15;
+                state.streak++;
+                markMastered(item.id);
+                playTone("correct");
+                input.classList.add("border-emerald-500", "bg-emerald-50", "text-emerald-800");
+                fb.classList.add("bg-emerald-50", "text-emerald-800", "border", "border-emerald-200");
+                document.getElementById("tpFeedbackTitle").textContent = "Chính xác! +15 XP 🎉";
+            } else {
+                state.streak = 0;
+                markWeak(item.id);
+                playTone("wrong");
+                input.classList.add("border-rose-500", "bg-rose-50", "text-rose-800", "animate-shake");
+                fb.classList.add("bg-rose-50", "text-rose-800", "border", "border-rose-200");
+                document.getElementById("tpFeedbackTitle").textContent = "Chưa chính xác! Cố gắng lần sau nhé";
+            }
+
+            document.getElementById("tpAnswerWord").textContent = item.word;
+            document.getElementById("tpAnswerIpa").textContent = item.ipa || "";
+            document.getElementById("tpFullExample").textContent = item.example ? `"${item.example}"` : "";
+            speakText(item.word);
+
+            document.getElementById("tpHintBtn").classList.add("hidden");
+            document.getElementById("tpSubmitBtn").classList.add("hidden");
+            document.getElementById("tpNextBtn").classList.remove("hidden");
+            saveState();
+        }
+
+        function speakCurrentTP() {
+            if (sessionQueue[sessionIndex]) speakText(sessionQueue[sessionIndex].word);
+        }
+
+        function nextTypingQuestion() {
+            sessionIndex++;
+            renderTyping();
+        }
+
+        // ==========================================
+        // 7. SPEED QUIZ MODE
+        // ==========================================
+        function renderQuiz() {
+            clearInterval(quizTimerInterval);
+            if (sessionIndex >= sessionQueue.length) {
+                showSummary();
+                return;
+            }
+            quizLocked = false;
+            const item = sessionQueue[sessionIndex];
+            document.getElementById("qzCurrent").textContent = sessionIndex + 1;
+            document.getElementById("qzTotal").textContent = sessionQueue.length;
+            document.getElementById("qzUnitBadge").textContent = `Unit ${item.unit}`;
+
+            // Randomly choose EN->VI or VI->EN
+            const isEnToVi = Math.random() > 0.4;
+            document.getElementById("qzPromptLabel").textContent = isEnToVi ? "Từ này có nghĩa tiếng Việt là:" : "Chọn từ tiếng Anh phù hợp với nghĩa:";
+            document.getElementById("qzQuestion").textContent = isEnToVi ? item.word : item.meaning;
+            document.getElementById("qzPos").textContent = item.pos;
+            document.getElementById("qzSpeakBtn").style.display = isEnToVi ? "inline-flex" : "none";
+
+            // Build 3 distractors
+            const sameUnitPool = VOCAB_DATA.filter(w => w.id !== item.id && w.unit === item.unit);
+            const distractors = shuffle(sameUnitPool.length >= 3 ? sameUnitPool : VOCAB_DATA.filter(w => w.id !== item.id)).slice(0, 3);
+            const options = shuffle([item, ...distractors]);
+
+            const container = document.getElementById("qzOptions");
+            container.innerHTML = "";
+            options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.className = "p-4 rounded-2xl border-2 border-slate-200 hover:border-amber-400 hover:bg-amber-50/50 text-slate-800 font-semibold text-sm sm:text-base transition text-left flex items-center gap-3";
+                btn.textContent = isEnToVi ? opt.meaning : opt.word;
+                btn.onclick = () => selectQuizAnswer(btn, opt.id === item.id, item, isEnToVi);
+                container.appendChild(btn);
+            });
+
+            // Start 15s countdown
+            quizTimeLeft = 15;
+            document.getElementById("qzTimer").textContent = quizTimeLeft;
+            document.getElementById("qzTimerBar").style.width = "100%";
+            quizTimerInterval = setInterval(() => {
+                quizTimeLeft -= 0.1;
+                document.getElementById("qzTimer").textContent = Math.max(0, Math.ceil(quizTimeLeft));
+                document.getElementById("qzTimerBar").style.width = `${Math.max(0, (quizTimeLeft / 15) * 100)}%`;
+                if (quizTimeLeft <= 0) {
+                    clearInterval(quizTimerInterval);
+                    if (!quizLocked) selectQuizAnswer(null, false, item, isEnToVi);
+                }
+            }, 100);
+        }
+
+        function speakCurrentQZ() {
+            if (sessionQueue[sessionIndex]) speakText(sessionQueue[sessionIndex].word);
+        }
+
+        function selectQuizAnswer(clickedBtn, isCorrect, item, isEnToVi) {
+            if (quizLocked) return;
+            quizLocked = true;
+            clearInterval(quizTimerInterval);
+            sessionAttempts++;
+
+            const correctText = isEnToVi ? item.meaning : item.word;
+            const buttons = document.querySelectorAll("#qzOptions button");
+            buttons.forEach(b => {
+                b.disabled = true;
+                if (b.textContent === correctText) {
+                    b.className = "p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-800 font-bold text-sm sm:text-base text-left";
+                }
+            });
+
+            if (isCorrect) {
+                sessionCorrect++;
+                state.xp += 12;
+                sessionXp += 12;
+                state.streak++;
+                markMastered(item.id);
+                playTone("correct");
+            } else {
+                if (clickedBtn) {
+                    clickedBtn.className = "p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-800 font-bold text-sm sm:text-base text-left animate-shake";
+                }
+                state.streak = 0;
+                markWeak(item.id);
+                playTone("wrong");
+            }
+            speakText(item.word);
+            saveState();
+
+            setTimeout(() => {
+                sessionIndex++;
+                renderQuiz();
+            }, 1100);
+        }
+
+        // ==========================================
+        // 8. SUMMARY & REVIEW LIST
+        // ==========================================
+        function showSummary() {
+            showView("summaryView");
+            const acc = sessionAttempts ? Math.round((sessionCorrect / sessionAttempts) * 100) : 0;
+            document.getElementById("sumXp").textContent = `+${sessionXp}`;
+            document.getElementById("sumAcc").textContent = `${acc}%`;
+            document.getElementById("sumWeak").textContent = sessionWeak.length;
+
+            const weakBox = document.getElementById("sumWeakBox");
+            const retryBtn = document.getElementById("retryWeakBtn");
+            const weakList = document.getElementById("sumWeakList");
+            weakList.innerHTML = "";
+
+            if (sessionWeak.length > 0) {
+                weakBox.classList.remove("hidden");
+                retryBtn.classList.remove("hidden");
+                sessionWeak.forEach(id => {
+                    const w = VOCAB_DATA.find(x => x.id === id);
+                    if (w) {
+                        const li = document.createElement("li");
+                        li.className = "flex items-center justify-between bg-white px-3 py-2 rounded-xl shadow-sm";
+                        li.innerHTML = `<span><strong class="text-slate-800">${w.word}</strong> <span class="text-xs text-slate-400">(${w.pos})</span></span> <span class="text-slate-600 text-xs">${w.meaning}</span>`;
+                        weakList.appendChild(li);
+                    }
+                });
+            } else {
+                weakBox.classList.add("hidden");
+                retryBtn.classList.add("hidden");
+            }
+        }
+
+        function retryWeakWords() {
+            const list = sessionWeak.map(id => VOCAB_DATA.find(w => w.id === id)).filter(Boolean);
+            if (list.length) startGame(currentMode, list);
+        }
+
+        function openReviewList() {
+            showView("reviewView");
+            const container = document.getElementById("reviewListContainer");
+            const btn = document.getElementById("practiceWeakBtn");
+            container.innerHTML = "";
+
+            if (state.weak.length === 0) {
+                btn.classList.add("hidden");
+                container.innerHTML = `
+                    <div class="text-center py-10 text-slate-400">
+                        <i class="fa-solid fa-face-smile-beam text-5xl text-emerald-400 mb-3"></i>
+                        <p class="font-bold text-slate-600">Tuyệt vời! Bạn chưa có từ nào cần ôn lại.</p>
+                        <p class="text-xs mt-1">Hãy tiếp tục luyện tập các Unit để giữ vững phong độ nhé!</p>
+                    </div>`;
+                return;
+            }
+            btn.classList.remove("hidden");
+            state.weak.forEach(id => {
+                const w = VOCAB_DATA.find(x => x.id === id);
+                if (!w) return;
+                const row = document.createElement("div");
+                row.className = "flex items-center justify-between gap-3 p-4 rounded-2xl border border-slate-100 bg-slate-50/70";
+                row.innerHTML = `
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-bold text-lg text-slate-800">${w.word}</span>
+                            <span class="text-xs text-slate-400 font-semibold">${w.pos}</span>
+                            <span class="text-[10px] bg-indigo-100 text-indigo-600 px-2 py-0.5 rounded-full font-bold">Unit ${w.unit}</span>
+                        </div>
+                        <p class="text-sm text-slate-600">${w.meaning}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button onclick="speakText('${w.word.replace(/'/g, "\\'")}')" class="w-9 h-9 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-700 flex items-center justify-center transition">
+                            <i class="fa-solid fa-volume-high text-sm"></i>
+                        </button>
+                        <button onclick="markMastered('${w.id}'); openReviewList();" title="Đánh dấu đã thuộc" class="w-9 h-9 rounded-full bg-emerald-100 hover:bg-emerald-200 text-emerald-700 flex items-center justify-center transition">
+                            <i class="fa-solid fa-check text-sm"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function startReviewWeakSession() {
+            const list = state.weak.map(id => VOCAB_DATA.find(w => w.id === id)).filter(Boolean);
+            if (list.length) startGame("flashcard", list);
+        }
+
+        // Reset progress modal
+        function resetProgressModal() {
+            document.getElementById("confirmModal").classList.remove("hidden");
+        }
+        function closeConfirmModal() {
+            document.getElementById("confirmModal").classList.add("hidden");
+        }
+        function confirmResetProgress() {
+            state = { xp: 0, streak: 0, mastered: [], weak: [], accent: state.accent };
+            saveState();
+            closeConfirmModal();
+            renderUnits();
+        }
+
+        // Initialize App
+        window.onload = function () {
+            loadState();
+            renderUnits();
+        };
+    </script>
+</body>
+</html>
